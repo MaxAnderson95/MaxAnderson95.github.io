@@ -1,23 +1,95 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Navbar from "../components/Navbar.astro";
-import AsciiNetwork from "../components/AsciiNetwork.astro";
-import Hero from "../components/Hero";
-import RoleTyper from "../components/RoleTyper.astro";
 import { siteData } from "../data/site";
+
+const title = `${siteData.name} · Senior Platform Engineer`;
+const links = [
+  { label: "GitHub", href: siteData.socials.github.url },
+  { label: "LinkedIn", href: siteData.socials.linkedin.url },
+  { label: "Email", href: siteData.socials.email.url },
+];
 ---
 
-<BaseLayout>
-  <Navbar active="home" />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={`${siteData.name}, Senior Platform Engineer.`} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="canonical" href="https://maxanderson.tech/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main>
+      <h1>{siteData.name}</h1>
+      <p>Senior Platform Engineer</p>
+      <ul>
+        {links.map(({ label, href }) => (
+          <li><a href={href}>{label}</a></li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>
 
-  <main id="main-content" tabindex="-1" class="home flex-1">
-    <section class="hero" aria-label="Introduction">
-      <AsciiNetwork after=".hero__column" />
-      <div class="wrap hero__grid">
-        <Hero name={siteData.name} bio={siteData.bio} emailUrl={siteData.socials.email.url}>
-          <RoleTyper roles={["Senior Platform Engineer", "Cloud-Native Engineer", "Infrastructure Engineer"]} />
-        </Hero>
-      </div>
-    </section>
-  </main>
-</BaseLayout>
+<style is:global>
+  :root {
+    color-scheme: dark;
+    background: #0b0b0c;
+    color: #ededed;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  p {
+    margin: 8px 0 0;
+    font-size: 1.125rem;
+    color: #9a9a9f;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: #ededed;
+    text-decoration: underline;
+    text-decoration-color: #4a4a50;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 150ms ease;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #ededed;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+</style>
