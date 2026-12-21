@@ -32,7 +32,8 @@ src/
     tags/           # Tag listing + tag-filtered views
     work-history/   # Per-role timeline
     certifications/ # Certifications table
-    index.astro     # Homepage
+    index.astro     # Stand-in homepage: name, role, and links, with its own inline styles
+    _home.astro     # The full homepage, kept but not routed (Astro skips _-prefixed pages)
   styles/
     tokens.css      # Design tokens (@theme): colours, fonts, type and spacing scales
     base.css        # Element defaults, the page dither texture, photo duotone
